@@ -117,6 +117,26 @@ https://cabot.yourcompany.com/api/graphite_checks/?ordering=-name
 
 Other (non-Cabot specific) examples are available in the [Django REST Framework](http://www.django-rest-framework.org/api-guide/filtering#djangofilterbackend) documentation.
 
+## Running the Django tests with Docker Compose
+
+From the repository root, build the test image and run the `test` service
+defined in [docker-compose-test.yml](docker-compose-test.yml):
+
+```sh
+docker-compose -f docker-compose-test.yml build test
+docker-compose -f docker-compose-test.yml run --rm test
+```
+
+The service uses `conf/test.env` and runs `manage.py test -v2`. For the
+coverage report used by CI, override the entrypoint:
+
+```sh
+docker-compose -f docker-compose-test.yml run --rm --entrypoint bin/test_with_coverage test -v2
+```
+
+The [coverage script](bin/test_with_coverage) writes the HTML report to
+`test-results/htmlcov/` in the mounted checkout.
+
 ## License
 
 See `LICENSE` file in this repo.
